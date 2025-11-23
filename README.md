@@ -1,12 +1,69 @@
 # STARLIMS ExtJS Automation Helper Library
 
-Clean, professional documentation with examples for all control types.
+STARLIMS ExtJS Automation Helper Library uses safe ExtJS API calls for component discovery, grid introspection, and UI readiness detection. No ExtJS modifications or application state changes are performed. This README provides complete usage examples for all major STARLIMS ExtJS control types, demonstrating how to interact with STARLIMS ExtJS controls using the helper library. All examples are designed for Playwright-based automation and rely on safe ExtJS API access for stability.
 
-# STARLIMS ExtJS Automation Helper Library
+Note: This helper library does not require ExtJS to be installed. It leverages the ExtJS runtime already bundled inside the STARLIMS application.
 
-This README provides clean, professional examples demonstrating how to interact with STARLIMS ExtJS controls using the helper library. All examples are designed for Playwright-based automation and rely on safe ExtJS API access for stability.
+## Using This Library in Your Test Project
 
-## Examples for All Control Types
+To use the STARLIMS ExtJS Automation Helper Library in your Playwright project, follow the steps below:
+
+### 1. Import the Library
+
+Place the file `starlims_extjs_helper.js` in your project’s `helpers` or `utils` directory.
+
+```js
+const ExtJsHelper = require('./helpers/starlims_extjs_helper');
+```
+
+You may also destructure specific functions:
+
+```js
+const {
+  clickExtJsButton,
+  waitForExtJsReady,
+  waitForNoMask,
+  clickGridCell,
+  wrapAction
+} = require('./helpers/starlims_extjs_helper');
+```
+
+### 2. Use Helper Functions Inside Playwright Tests
+
+All helper functions operate on the Playwright `page` object.
+
+Example:
+
+```js
+await waitForExtJsReady(page);
+await clickExtJsButton(page, 'btnSearch');
+```
+
+### 3. Use wrapAction for More Reliable Automation
+
+`wrapAction` automatically:
+
+* Handles errors
+* Closes unexpected popups
+* Retries the action once
+
+Example:
+
+```js
+await wrapAction(page, async () => {
+  await clickExtJsButton(page, 'btnSave');
+}, 'Save button click');
+```
+
+### 4. Handling Popups and Errors
+
+If STARLIMS throws unexpected dialog boxes:
+
+```js
+await closeAllErrors(page);
+```
+
+## Usage Examples
 
 ### 1. Clicking an ExtJS Button
 
@@ -148,6 +205,3 @@ await page.locator('.x-menu-item:has-text("View Details")').click();
 ```js
 await clickExtJsButton(page, "btnOK");
 ```
-
-This README provides complete usage examples for all major STARLIMS ExtJS control types. You can expand it with additional patterns as your automation framework evolves.
-
